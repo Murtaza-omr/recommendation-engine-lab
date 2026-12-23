@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مختبر محرك التوصية | Recommendation Engine Lab — المبرمج مرتضى</title>
-<meta name="description" content="Real recommendation systems in your browser: popularity baseline, item/user collaborative filtering and matrix factorization trained and evaluated on your own ratings. By Programmer Mortada.">
+<title>مختبر محرك التوصية | Recommendation Engine Lab — المطور مرتضى</title>
+<meta name="description" content="Real recommendation systems in your browser: popularity baseline, item/user collaborative filtering and matrix factorization trained and evaluated on your own ratings. By Developer Mortada.">
 <style>
 :root{
  --bg:#070b1a;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);
@@ -165,7 +165,7 @@ code{background:rgba(255,255,255,.1);padding:1px 7px;border-radius:7px;font-size
     <div>
       <h1 data-ar="مختبر محرك التوصية" data-en="Recommendation Engine Lab">مختبر محرك التوصية</h1>
       <p class="sub" data-ar="نفس تقنية Netflix وAmazon — بيدك وبالعربي: أدخل تقييمات حقيقية، درّب 4 نماذج توصية فعلية، قارنها على بيانات اختبار محجوزة، واحصل على توصيات مفسَّرة. كل حساب يجري هنا في متصفحك." data-en="The same technology behind Netflix and Amazon — in your hands: enter real ratings, train 4 actual recommendation models, compare them on held-out test data, and get explained recommendations. Every computation runs here in your browser.">نفس تقنية Netflix وAmazon — بيدك وبالعربي: أدخل تقييمات حقيقية، درّب 4 نماذج توصية فعلية، قارنها على بيانات اختبار محجوزة، واحصل على توصيات مفسَّرة. كل حساب يجري هنا في متصفحك.</p>
-      <p class="credit" data-ar="المبرمج مرتضى · Programmer Mortada" data-en="Programmer Mortada · المبرمج مرتضى">المبرمج مرتضى · Programmer Mortada</p>
+      <p class="credit" data-ar="المطور مرتضى · Developer Mortada" data-en="Developer Mortada · المطور مرتضى">المطور مرتضى · Developer Mortada</p>
     </div>
   </div>
   <button class="btn" id="langBtn">English</button>
@@ -320,7 +320,7 @@ code{background:rgba(255,255,255,.1);padding:1px 7px;border-radius:7px;font-size
   </div>
 </section>
 
-<footer><span data-ar="مختبر محرك التوصية — المبرمج مرتضى / Programmer Mortada · نماذج حقيقية على بياناتك؛ تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة." data-en="Recommendation Engine Lab — Programmer Mortada / المبرمج مرتضى · Real models on your data; your ratings stay in your browser, and general Sabouna questions go to the Sabouna server.">مختبر محرك التوصية — المبرمج مرتضى / Programmer Mortada · نماذج حقيقية على بياناتك؛ تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة.</span></footer>
+<footer><span data-ar="مختبر محرك التوصية — المطور مرتضى / Developer Mortada · نماذج حقيقية على بياناتك؛ تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة." data-en="Recommendation Engine Lab — Developer Mortada / المطور مرتضى · Real models on your data; your ratings stay in your browser, and general Sabouna questions go to the Sabouna server.">مختبر محرك التوصية — المطور مرتضى / Developer Mortada · نماذج حقيقية على بياناتك؛ تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة.</span></footer>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1126,7 +1126,7 @@ $("#expRecs").addEventListener("click",()=>{
  logEv(lang==="ar"?`صُدّرت التوصيات CSV (المصدر: ${sourceLabel()})`:`Recommendations exported as CSV (source: ${sourceLabel()})`);
  toast("صُدّرت التوصيات CSV","Recommendations exported as CSV");});
 $("#expJson").addEventListener("click",()=>{
- const report={project:"Recommendation Engine Lab",by:"Programmer Mortada / المبرمج مرتضى",
+ const report={project:"Recommendation Engine Lab",by:"Developer Mortada / المطور مرتضى",
   exportedAt:new Date().toISOString(),source:sourceInfo().kind,sourceCounts:{sample:sourceInfo().sample,own:sourceInfo().own},
   data:{ratings:R.idx.n,users:R.idx.users.length,items:R.idx.items.length,
    sparsity:R.idx.users.length&&R.idx.items.length?1-R.idx.n/(R.idx.users.length*R.idx.items.length):null,
@@ -1151,8 +1151,8 @@ $("#expRatings").addEventListener("click",()=>{
   toast("صُدّرت بيانات التقييمات CSV","Ratings exported as CSV");}});
 $("#copySummary").addEventListener("click",async()=>{
  const ar=lang==="ar",m=R.metrics,b=R.best;
- const txt=ar?`مختبر محرك التوصية — المبرمج مرتضى\nالبيانات: ${R.idx.n} تقييماً · ${R.idx.users.length} مستخدماً · ${R.idx.items.length} عنصراً${sourceInfo().kind!=="own"?` (${sourceLabel()})`:""}\n${b?`أفضل نموذج: ${mName(b)} — RMSE ${fmt(m[b].rmse)} · MAE ${fmt(m[b].mae)} · Precision@5 ${fmt(m[b].precision5)} · تغطية (بين مستخدمي التقييم) ${m[b].coverage==null?"—":fmt(m[b].coverage*100,1)+"%" }`:"لا تقييم بعد"}\n${lastRecs?`توصيات ${lastRecs.user}: ${lastRecs.items.slice(0,5).map(c=>`${c.item} (${fmt(c.score,2)})`).join("، ")}`:""}`
-  :`Recommendation Engine Lab — Programmer Mortada\nData: ${R.idx.n} ratings · ${R.idx.users.length} users · ${R.idx.items.length} items${sourceInfo().kind!=="own"?` (${sourceLabel()})`:""}\n${b?`Best model: ${mName(b)} — RMSE ${fmt(m[b].rmse)} · MAE ${fmt(m[b].mae)} · Precision@5 ${fmt(m[b].precision5)} · coverage (among evaluated users) ${m[b].coverage==null?"—":fmt(m[b].coverage*100,1)+"%" }`:"not evaluated yet"}\n${lastRecs?`Recommendations for ${lastRecs.user}: ${lastRecs.items.slice(0,5).map(c=>`${c.item} (${fmt(c.score,2)})`).join(", ")}`:""}`;
+ const txt=ar?`مختبر محرك التوصية — المطور مرتضى\nالبيانات: ${R.idx.n} تقييماً · ${R.idx.users.length} مستخدماً · ${R.idx.items.length} عنصراً${sourceInfo().kind!=="own"?` (${sourceLabel()})`:""}\n${b?`أفضل نموذج: ${mName(b)} — RMSE ${fmt(m[b].rmse)} · MAE ${fmt(m[b].mae)} · Precision@5 ${fmt(m[b].precision5)} · تغطية (بين مستخدمي التقييم) ${m[b].coverage==null?"—":fmt(m[b].coverage*100,1)+"%" }`:"لا تقييم بعد"}\n${lastRecs?`توصيات ${lastRecs.user}: ${lastRecs.items.slice(0,5).map(c=>`${c.item} (${fmt(c.score,2)})`).join("، ")}`:""}`
+  :`Recommendation Engine Lab — Developer Mortada\nData: ${R.idx.n} ratings · ${R.idx.users.length} users · ${R.idx.items.length} items${sourceInfo().kind!=="own"?` (${sourceLabel()})`:""}\n${b?`Best model: ${mName(b)} — RMSE ${fmt(m[b].rmse)} · MAE ${fmt(m[b].mae)} · Precision@5 ${fmt(m[b].precision5)} · coverage (among evaluated users) ${m[b].coverage==null?"—":fmt(m[b].coverage*100,1)+"%" }`:"not evaluated yet"}\n${lastRecs?`Recommendations for ${lastRecs.user}: ${lastRecs.items.slice(0,5).map(c=>`${c.item} (${fmt(c.score,2)})`).join(", ")}`:""}`;
  try{await navigator.clipboard.writeText(txt);logEv(ar?"نُسخ الملخص":"Summary copied");
   toast("نُسخ الملخص","Summary copied")}
  catch(e){logEv(ar?"تعذّر النسخ التلقائي في هذا المتصفح":"Clipboard copy unavailable in this browser");
@@ -1225,8 +1225,8 @@ function localAnswer(q){
    if(re.test(s))return n}
   return null};
  if(has("من صنع","من عمل","who made","who created","developer","مرتضى","mortada"))
-  return ar?"صنعني وطوّر هذا المشروع المبرمج مرتضى (Programmer Mortada)، وأنا صابونة AI مساعدك داخله."
-           :"Programmer Mortada (المبرمج مرتضى) made me and built this project; I'm Sabouna AI, your assistant inside it.";
+  return ar?"صنعني وطوّر هذا المشروع المطور مرتضى (Developer Mortada)، وأنا صابونة AI مساعدك داخله."
+           :"Developer Mortada (المطور مرتضى) made me and built this project; I'm Sabouna AI, your assistant inside it.";
  if(has("اسمك","your name","من انت","من أنت","who are you"))
   return ar?"أنا صابونة AI 🔴":"I'm Sabouna AI 🔴";
  /* usage / replace sample FIRST so it is never hijacked by stats keywords */
@@ -1321,8 +1321,8 @@ function localAnswer(q){
   return ar?"١) في قسم البيانات الصق CSV بصيغة user,item,rating أو ارفع ملفاً (يستبدل) واضغط «استيراد (استبدال)» — الصفوف الفاسدة تُبلَّغ. ٢) أو أضف تقييمات يدوياً بالنجوم. ٣) اضبط K وجولات التدريب إن شئت ثم «درّب وقيّم». ٤) اختر مستخدماً وولّد توصياته مع أسبابها. ٥) استكشف وصدّر. تقييماتك تبقى في متصفحك؛ أسئلة صابونة العامة تُرسل لخادم صابونة."
            :"1) In Data, paste CSV as user,item,rating or upload a file (replaces) and Import (replace) — bad rows are reported. 2) Or add ratings manually with stars. 3) Tune K/epochs if you like, then Train & evaluate. 4) Pick a user and generate explained recommendations. 5) Explore and export. Your ratings stay in your browser; general Sabouna questions go to the Sabouna server.";
  if(has("ما هذا","شنو هذا","what is this","المشروع","project"))
-  return ar?"هذا مختبر محرك التوصية من المبرمج مرتضى: نفس تقنية Netflix وAmazon بيدك — تدخل تقييمات حقيقية، فيدرّب 4 نماذج (أساس شعبية، Item-CF، User-CF، تحليل مصفوفات) ويقارنها على اختبار محجوز بـRMSE وPrecision@5، ثم يوصي مع تفسير كل توصية. تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة."
-           :"This is the Recommendation Engine Lab by Programmer Mortada: Netflix/Amazon technology in your hands — enter real ratings, train 4 models (popularity baseline, Item-CF, User-CF, Matrix Factorization), compare them on held-out test with RMSE and Precision@5, then get explained recommendations. Your ratings stay in your browser; general Sabouna questions go to the Sabouna server.";
+  return ar?"هذا مختبر محرك التوصية من المطور مرتضى: نفس تقنية Netflix وAmazon بيدك — تدخل تقييمات حقيقية، فيدرّب 4 نماذج (أساس شعبية، Item-CF، User-CF، تحليل مصفوفات) ويقارنها على اختبار محجوز بـRMSE وPrecision@5، ثم يوصي مع تفسير كل توصية. تقييماتك تبقى في متصفحك، وأسئلة صابونة العامة تُرسل لخادم صابونة."
+           :"This is the Recommendation Engine Lab by Developer Mortada: Netflix/Amazon technology in your hands — enter real ratings, train 4 models (popularity baseline, Item-CF, User-CF, Matrix Factorization), compare them on held-out test with RMSE and Precision@5, then get explained recommendations. Your ratings stay in your browser; general Sabouna questions go to the Sabouna server.";
  return null;
 }
 async function sabAsk(q){

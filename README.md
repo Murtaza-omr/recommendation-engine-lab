@@ -1,6 +1,6 @@
 # مختبر محرك التوصية | Recommendation Engine Lab
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 🔗 **المعاينة الحية / Live preview:** https://murtaza-omr.github.io/recommendation-engine-lab/
 
@@ -52,4 +52,4 @@ A prominent dashboard shows indicators computed from your actual data: users/ite
 
 ---
 
-**الاعتماد / Credit:** المبرمج مرتضى / Programmer Mortada — مشروع من برنامج المشاريع اليومية (هندسة ذكاء اصطناعي).
+**الاعتماد / Credit:** المطور مرتضى / Developer Mortada — مشروع من برنامج المشاريع اليومية (هندسة ذكاء اصطناعي).
